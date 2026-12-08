@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../css/style.css?v=final15"><body style="font-family:Chango">bake
+<script type="module">
+// Generates the whole 3D island from code and exports it as ../assets/world.glb (run via tools/bake.py).
+import * as THREE from '../vendor/three/three.module.js';
+import {GLTFExporter} from './GLTFExporter.js';
+import {createCircuit} from '../js/circuit.js';
+import {buildWorld} from './scene-world.js';
+window.bake=async avoid=>{
+ await Promise.all([document.fonts.load('96px Chango'),document.fonts.load('700 40px Fredoka')]);
+ const scene=new THREE.Scene(),circuit=createCircuit(),info=buildWorld(scene,circuit,{avoid});
+ const lit=new Map();scene.traverse(o=>{if(!o.isMesh)return;const f=m=>{if(m.isMeshBasicMaterial)return m;if(!lit.has(m)){const n=new THREE.MeshStandardMaterial({color:m.color,map:m.map,vertexColors:m.vertexColors,transparent:m.transparent,alphaTest:m.alphaTest,side:m.side,roughness:.92,metalness:0,flatShading:m.flatShading,opacity:m.opacity});n.name=m.name;lit.set(m,n)}return lit.get(m)};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)});
+ await info.pending;
+ let maxd=0,worst=null;{const tm=scene.getObjectByName('terrain'),rc=new THREE.Raycaster(),dn=new THREE.Vector3(0,-1,0);for(let k=0;k<600;k++){const x=-120+Math.random()*230,z=-130+Math.random()*230;rc.set(new THREE.Vector3(x,300,z),dn);const h=rc.intersectObject(tm,false)[0];if(!h)continue;const d=Math.abs(h.point.y-info.terrainAt(x,z));if(d>maxd){maxd=d;worst=[x,z,h.point.y,info.terrainAt(x,z)]}}}
+ console.warn('AUDIT maxdiff '+maxd.toFixed(4)+' '+JSON.stringify(worst));
+ const buf=await new Promise((res,rej)=>new GLTFExporter().parse(scene,res,rej,{binary:true}));
+ let bin='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
+ return {glb:btoa(bin),info:{sites:Object.fromEntries(Object.entries(info.sites).map(([k,v])=>[k,[v.x,v.z,v.y]])),mountains:info.mountains}};
+};
+window.ready=true;
+</script>

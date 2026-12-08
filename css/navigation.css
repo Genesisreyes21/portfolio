@@ -1,0 +1,12 @@
+/* The same navigation follows each entrance across the shared pages. */
+@font-face{font-family:Chango;src:url('../assets/fonts/chango.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Fredoka;src:url('../assets/fonts/fredoka.woff2') format('woff2');font-weight:300 700;font-display:swap}
+html[data-entrance=professional] header.hdr{box-sizing:border-box;position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 5vw;background:#272e21;color:#fff4dc;border:0;border-bottom:1px solid #ffffff45;box-shadow:0 4px 16px #22271a18;line-height:1.4;font-family:Fredoka,sans-serif}
+html[data-entrance=professional] header.hdr .brand{font:400 21px/1.4 Chango,sans-serif;letter-spacing:-.035em;color:#fff4dc;text-shadow:none;text-decoration:none;white-space:nowrap}
+html[data-entrance=professional] header.hdr .nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;font:500 17px/1.4 Fredoka,sans-serif}
+html[data-entrance=professional] header.hdr .nav a{box-sizing:border-box;background:transparent;color:#fff4dc;border:1px solid transparent;border-radius:999px;padding:8px 14px;font:500 17px/1.4 Fredoka,sans-serif;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+html[data-entrance=professional] header.hdr .nav a[aria-current]{border-color:#ffffff55}
+html[data-entrance=professional] header.hdr .nav a:hover,html[data-entrance=professional] header.hdr .nav a:focus-visible{background:#ff9a00;color:#22271a;border-color:#ff9a00}
+html[data-entrance=professional] header.hdr .burger{display:none;font:500 16px Fredoka,sans-serif;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;background:transparent;color:#fff4dc;cursor:pointer}
+html[data-entrance=professional] header.hdr .burger:hover{background:#ff9a00;color:#22271a}
+@media(max-width:820px){html[data-entrance=professional] header.hdr{padding:12px 4vw}html[data-entrance=professional] header.hdr .brand{font-size:18px}html[data-entrance=professional] header.hdr .burger{display:block}html[data-entrance=professional] header.hdr .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#272e21;padding:12px 4vw;flex-direction:column;align-items:stretch;border-bottom:1px solid #ffffff45}html[data-entrance=professional] header.hdr .nav.open{display:flex}}
