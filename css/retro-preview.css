@@ -85,3 +85,7 @@
 .hdr{background-color:#194a38!important;background-image:url('../img/print-grain.svg'),radial-gradient(#092e2266 1px,transparent 1.8px)!important;background-size:150px 150px,6px 6px!important;border-bottom:3px solid #e99b3d!important}
 .writing-showcase>.pop-camera{left:5%;right:auto}
 @media(max-width:850px){.rust-feature .zine-pages{position:relative;isolation:isolate;padding-top:170px}.rust-feature .zine-pages>.pop-nyc{width:100%;height:100%;z-index:-1;object-fit:contain;object-position:center bottom}.writing-showcase>.pop-camera{left:5%;right:auto}}
+/* Stagger the zine pages to expose the skyline between them. */
+.rust-feature .zine-pages>img:not(.pop-nyc){translate:0 -38px}
+.rust-feature .zine-pages>img:not(.pop-nyc):last-child{translate:0 30px}
+@media(max-width:850px){.rust-feature .zine-pages>img:not(.pop-nyc){translate:0 -24px}.rust-feature .zine-pages>img:not(.pop-nyc):last-child{translate:0 22px}}
